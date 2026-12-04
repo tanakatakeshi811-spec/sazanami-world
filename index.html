@@ -517,7 +517,7 @@ const MAX_ANISO = Math.min(4, renderer.capabilities.getMaxAnisotropy());
 function canvasTex(w, h, draw, o = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d'); draw(g, w, h);
-  const t = new THREE.CanvasTexture(c);
+  const t = new THREE.CanvasTexture(c); if (!t.userData) t.userData = {};
   if (o.repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; }
   if (o.nomip) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; }
   t.anisotropy = MAX_ANISO;
@@ -2198,7 +2198,7 @@ class AvatarBase {
   dispose() {
     this.root.traverse(o => {
       if (o.geometry && !o.userData.sharedGeo) o.geometry.dispose();
-      if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (!m) return; for (const k of ['map', 'emissiveMap', 'alphaMap', 'normalMap']) if (m[k] && !m[k].userData.shared) m[k].dispose(); m.dispose(); });
+      if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (!m) return; for (const k of ['map', 'emissiveMap', 'alphaMap', 'normalMap']) if (m[k] && !(m[k].userData && m[k].userData.shared)) m[k].dispose(); m.dispose(); });
     });
     if (this.root.parent) this.root.parent.remove(this.root);
   }
