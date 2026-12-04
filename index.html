@@ -1437,7 +1437,7 @@ function buildHuts() {
       const im = new THREE.InstancedMesh(geos[k], MAT[k], ROOM_COUNT);
       for (let i = 0; i < ROOM_COUNT; i++) {
         const p = hutPos(i); im.setMatrixAt(i, new THREE.Matrix4().makeTranslation(p.x, p.y, p.z));
-        if (colored) im.setColorAt(i, new THREE.Color(cols[i % cols.length]));
+        im.setColorAt(i, colored ? new THREE.Color(cols[i % cols.length]) : new THREE.Color(0xffffff)); // three r128 は instanceColor が null だと描画で落ちるため、色なしの棟にも白を入れる
       }
       im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
       im.frustumCulled = false; im.castShadow = false; im.receiveShadow = false;
