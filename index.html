@@ -277,11 +277,11 @@ kbd{background:#eef5fa;border-radius:6px;padding:1px 6px;font-family:inherit;fon
 </div></div>
 
 <input type="file" id="fileIn" accept=".vrm,.glb,.gltf,model/gltf-binary" class="hide">
-<script>window.addEventListener('error',function(e){var m=document.getElementById('loadMsg');if(m&&document.getElementById('loading').style.opacity!=='0')m.textContent='エラー：'+(e.message||e);});</script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script>window.addEventListener('error',function(e){var m=document.getElementById('loadMsg');if(m&&document.getElementById('loading').style.opacity!=='0')m.textContent='エラー：'+(e.message||e)+(e.filename?' ('+String(e.filename).split('/').pop()+':'+e.lineno+')':'');});</script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="vendor/Reflector.js"></script>
+<script src="vendor/BufferGeometryUtils.js"></script>
 <script>
 'use strict';
 /* =====================================================================
@@ -3033,7 +3033,7 @@ class Session {
 const NET = {
   T: null, room: null, selfId: 'local-' + makeId(6), ok: false, state: 'idle', act: {}, jt: Date.now(), err: '',
   async load() {
-    const urls = ['https://cdn.jsdelivr.net/npm/trystero@0.21.8/src/nostr.js/+esm', 'https://esm.sh/trystero@0.21.8/nostr', 'https://cdn.jsdelivr.net/npm/trystero@0.21.8/+esm'];
+    const urls = ['./vendor/trystero-nostr.js', 'https://cdn.jsdelivr.net/npm/trystero@0.21.8/src/nostr.js/+esm', 'https://esm.sh/trystero@0.21.8/nostr', 'https://cdn.jsdelivr.net/npm/trystero@0.21.8/+esm'];
     let last = null;
     for (const u of urls) { try { const m = await import(u); if (m && typeof m.joinRoom === 'function') return m; } catch (e) { last = e; console.warn('[net] load fail', u, e); } }
     throw last || new Error('trystero');
